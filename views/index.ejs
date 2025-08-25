@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Client Server - EJS</title>
+  </head>
+  <body>
+    <form method="post" action="/submit">
+      <input type="text" name="name" placeholder="Enter your name" required />
+      <button type="submit">Submit</button>
+    </form>
+
+    <% if (name) { %>
+    <h2>Hello, <%= name %>!</h2>
+    <% } %>
+  </body>
+</html>
