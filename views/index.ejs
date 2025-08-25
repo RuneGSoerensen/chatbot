@@ -5,12 +5,20 @@
   </head>
   <body>
     <form method="post" action="/submit">
-      <input type="text" name="name" placeholder="Enter your name" required />
+      <input type="text" name="name" placeholder="Enter your name" />
+      <input type="text" name="age" placeholder="Enter your age" />
       <button type="submit">Submit</button>
     </form>
 
     <% if (name) { %>
-    <h2>Hello, <%= name %>!</h2>
+    <h2>Hello, <%= name %>! (<%= age %> ur age)</h2>
+    <% } %> <% if (error) { %>
+    <p style="color: red"><%= error %></p>
     <% } %>
+    <ul>
+      <% names.forEach(n => { %>
+      <li><%= n %></li>
+      <% }) %>
+    </ul>
   </body>
 </html>
