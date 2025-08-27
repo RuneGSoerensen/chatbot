@@ -1,7 +1,6 @@
 import express, { text } from "express"; // Import express frameworkconst app = express();// Create an instance of express
 const app = express(); // Create an instance of express
 
-const names = []; // In-memory array to store names
 const messages = []; // In-memory array to store messages
 
 app.set("view engine", "ejs"); // Set EJS as the templating engine
