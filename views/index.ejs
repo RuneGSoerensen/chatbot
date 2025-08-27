@@ -8,25 +8,6 @@
   </head>
   <body class="dark-bg">
     <main class="center-container">
-      
-      <section aria-label="User Info">
-        <form method="post" action="/submit">
-          <input type="text" name="name" placeholder="Enter your name" />
-          <input type="text" name="age" placeholder="Enter your age" />
-          <button type="submit">Submit</button>
-        </form>
-        <% if (name) { %>
-        <h2>Hello, <%= name %>! (<%= age %> ur age)</h2>
-        <% } %>
-        <% if (error) { %>
-        <p style="color: red"><%= error %></p>
-        <% } %>
-        <ul>
-          <% names.forEach(n => { %>
-          <li><%= n %></li>
-          <% }) %>
-        </ul>
-      </section>
       <section aria-label="Chatbot">
         <section class="chat-messages" aria-live="polite">
           <% messages.forEach(msg => { %>
