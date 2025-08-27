@@ -8,9 +8,7 @@
   </head>
   <body class="dark-bg">
     <main class="center-container">
-      <header>
-        <h1 class="main-title">ChatNotGbt.0.1</h1>
-      </header>
+      
       <section aria-label="User Info">
         <form method="post" action="/submit">
           <input type="text" name="name" placeholder="Enter your name" />
@@ -30,10 +28,6 @@
         </ul>
       </section>
       <section aria-label="Chatbot">
-        <form method="POST" action="/chat" class="chat-form">
-          <input type="text" name="message" class="chat-input" placeholder="Spørg om hvad som helst" autocomplete="off" required />
-          <button type="submit" class="send-btn">➤</button>
-        </form>
         <section class="chat-messages" aria-live="polite">
           <% messages.forEach(msg => { %>
           <article class="message <%= msg.sender.toLowerCase() %>">
@@ -41,7 +35,16 @@
           </article>
           <% }) %>
         </section>
+        <form method="POST" action="/chat" class="chat-form">
+          <input type="text" name="message" class="chat-input" placeholder="Spørg om hvad som helst" autocomplete="off" />
+          <button type="submit" class="send-btn">➤</button>
+        </form>
+        
       </section>
+
+      <header>
+        <h1 class="main-title">ChatNotGbt.0.1</h1>
+      </header>
     </main>
   </body>
 </html>
