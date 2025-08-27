@@ -7,7 +7,7 @@ const messages = []; // In-memory array to store messages
 app.set("view engine", "ejs"); // Set EJS as the templating engine
 app.use(express.urlencoded({ extended: true })); // For parsing application/x-www-form-urlencoded// GET - render the index page
 app.get("/", (req, res) => {
-  res.render("index", { name: "", age: "", error: "", names });
+  res.render("index", { name: "", age: "", error: "", names, messages, botReply: "" });
 });
 
 // POST - handle form submission
@@ -23,11 +23,9 @@ app.post("/submit", (req, res) => {
   res.render("index", { name, age, error, names });
 });
 
-app.get("/"), (req, res) => {
-  res.render("index", { messages, botReply: "" });
-}
 
-app.post("/chat"), (req, res) => {
+
+app.post("/chat", (req, res) => {
   const userMessage = req.body.message;
   let botReply = "";
 
@@ -41,8 +39,12 @@ app.post("/chat"), (req, res) => {
   }
 
   
-  res.render("index", {messages, botReply});
-}
+  res.render("index", { name: "", age: "", error: "", names, messages, botReply });
+});
 
+
+app.get("/", (req, res) => {
+  res.render("index", { messages, botReply: "" });
+});
 // Listen on port 3000
 app.listen(3000, () => console.log("Server running at http://localhost:3000"));

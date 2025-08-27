@@ -21,16 +21,24 @@
       <% }) %>
     </ul>
 
-    <form method="POST" action="/chat">
-      
-      <input
+    <div class="chat-container">
+  <h1>Min Chatbot</h1>
+  <form method="POST" action="/chat" class="chat-form">
+    <input
       type="text"
       name="message"
       placeholder="Skriv din besked her"
       required />
+    <button type="submit">Send</button>
+  </form>
+</div>
 
-     <button type="submit">Send</button>
-     
-    </form>
+<div class="chat-messages">
+  <% messages.forEach(msg => { %>
+  <div class="message <%= msg.sender.toLowerCase() %>">
+    <strong><%= msg.sender %>:</strong> <%= msg.text %>
+  </div>
+  <% }) %>
+</div>
   </body>
 </html>
