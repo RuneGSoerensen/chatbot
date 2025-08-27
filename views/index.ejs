@@ -16,6 +16,14 @@
           </article>
           <% }) %>
         </section>
+        <!-- Tilføj dette før din formular i index.ejs -->
+        <% if (typeof error !== 'undefined' && error) { %>
+        <div
+          class="error-message"
+          style="color: red; background: #ffe6e6; padding: 10px; margin: 10px 0; border-radius: 5px;">
+          <strong>Fejl:</strong> <%= error %>
+        </div>
+        <% } %>
         <form method="POST" action="/chat" class="chat-form">
           <input type="text" name="message" class="chat-input" placeholder="Spørg om hvad som helst" autocomplete="off" />
           <button type="submit" class="send-btn">➤</button>
