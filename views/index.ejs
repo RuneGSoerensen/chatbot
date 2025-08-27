@@ -1,44 +1,47 @@
 <!DOCTYPE html>
-<html>
+<html lang="da">
   <head>
-    <title>Client - EJS</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot - EJS</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
   </head>
-  <body>
-    <form method="post" action="/submit">
-      <input type="text" name="name" placeholder="Enter your name" />
-      <input type="text" name="age" placeholder="Enter your age" />
-      <button type="submit">Submit</button>
-    </form>
-
-    <% if (name) { %>
-    <h2>Hello, <%= name %>! (<%= age %> ur age)</h2>
-    <% } %> <% if (error) { %>
-    <p style="color: red"><%= error %></p>
-    <% } %>
-    <ul>
-      <% names.forEach(n => { %>
-      <li><%= n %></li>
-      <% }) %>
-    </ul>
-
-    <div class="chat-container">
-  <h1>Min Chatbot</h1>
-  <form method="POST" action="/chat" class="chat-form">
-    <input
-      type="text"
-      name="message"
-      placeholder="Skriv din besked her"
-      />
-    <button type="submit">Send</button>
-  </form>
-</div>
-
-<div class="chat-messages">
-  <% messages.forEach(msg => { %>
-  <div class="message <%= msg.sender.toLowerCase() %>">
-    <strong><%= msg.sender %>:</strong> <%= msg.text %>
-  </div>
-  <% }) %>
-</div>
+  <body class="dark-bg">
+    <main class="center-container">
+      <header>
+        <h1 class="main-title">Hvad har du på sinde i dag?</h1>
+      </header>
+      <section aria-label="User Info">
+        <form method="post" action="/submit">
+          <input type="text" name="name" placeholder="Enter your name" />
+          <input type="text" name="age" placeholder="Enter your age" />
+          <button type="submit">Submit</button>
+        </form>
+        <% if (name) { %>
+        <h2>Hello, <%= name %>! (<%= age %> ur age)</h2>
+        <% } %>
+        <% if (error) { %>
+        <p style="color: red"><%= error %></p>
+        <% } %>
+        <ul>
+          <% names.forEach(n => { %>
+          <li><%= n %></li>
+          <% }) %>
+        </ul>
+      </section>
+      <section aria-label="Chatbot">
+        <form method="POST" action="/chat" class="chat-form">
+          <input type="text" name="message" class="chat-input" placeholder="Spørg om hvad som helst" autocomplete="off" required />
+          <button type="submit" class="send-btn">➤</button>
+        </form>
+        <section class="chat-messages" aria-live="polite">
+          <% messages.forEach(msg => { %>
+          <article class="message <%= msg.sender.toLowerCase() %>">
+            <strong><%= msg.sender === 'User' ? 'Du' : 'Bot' %>:</strong> <%= msg.text %>
+          </article>
+          <% }) %>
+        </section>
+      </section>
+    </main>
   </body>
 </html>

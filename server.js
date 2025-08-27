@@ -5,7 +5,9 @@ const names = []; // In-memory array to store names
 const messages = []; // In-memory array to store messages
 
 app.set("view engine", "ejs"); // Set EJS as the templating engine
-app.use(express.urlencoded({ extended: true })); // For parsing application/x-www-form-urlencoded// GET - render the index page
+app.use(express.static("public"));
+app.use(express.urlencoded({ extended: true })); // For parsing application/x-www-form-urlencoded
+// GET - render the index page
 app.get("/", (req, res) => {
   res.render("index", { name: "", age: "", error: "", names, messages, botReply: "" });
 });
