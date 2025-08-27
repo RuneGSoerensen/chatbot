@@ -20,5 +20,17 @@
       <li><%= n %></li>
       <% }) %>
     </ul>
+
+    <form method="POST" action="/chat">
+      
+      <input
+      type="text"
+      name="message"
+      placeholder="Skriv din besked her"
+      required />
+
+     <button type="submit">Send</button>
+     
+    </form>
   </body>
 </html>
