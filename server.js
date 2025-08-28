@@ -31,20 +31,6 @@ app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true })); // For parsing application/x-www-form-urlencoded
 // GET - render the index page
 
-// POST - handle form submission
-// app.post("/submit", (req, res) => {
-//   const name = req.body.name;
-//   const age = req.body.age;
-//   let error = "";
-//   if (!name || name.trim() === "") {
-//     error = "type ur name dummy!";
-//   } else {
-//     names.push(name);
-//   }
-//   res.render("index", { name, age, error, names });
-// });
-
-// Tilføj denne funktion øverst i din fil
 function sanitizeInput(input) {
   if (typeof input !== "string") return "";
 
