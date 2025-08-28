@@ -37,7 +37,7 @@ app.post("/add-response", (req, res) => {
   const cleanAnswer = answer.trim();
 
   const existingResponse = responses.find((resp) =>
-    resp.keywords.some((kw) => kw === cleanKeyword)
+    resp.keywords.some((keyword) => keyword === cleanKeyword)
   );
 
   if (existingResponse) {
@@ -67,12 +67,27 @@ app.post("/add-response", (req, res) => {
 
 app.post("/chat", (req, res) => {
   let userMessage = req.body.message.toLowerCase().trim();
+  let matchedCategory = "ukategoriseret";
 
   // Sanitér input FØRST
   userMessage = sanitizeInput(userMessage);
 
   let botReply = "";
   let error = "";
+
+  responses.forEach((resp) => {
+    if (resp.keywords.some((keyword) => userMessage.includes(keyword))) {
+      const randomIndex = Math.floor(Math.random() * resp.answers.length);
+      botReply = resp.answers[randomIndex];
+      matchedCategory = resp.category;
+    }
+  });
+
+  if (matchedCategory === "følelser") {
+    botReply += " Vil du fortælle mig mere om hvordan du har det?";
+  } else if (matchedCategory === "spørgsmål") {
+    botReply += " Spørg endelig igen hvis du vil vide mere!";
+  }
 
   // Validér input
   if (!userMessage || userMessage.trim() === "") {
@@ -117,6 +132,7 @@ app.post("/chat", (req, res) => {
           minute: "2-digit",
         }),
         timestamp: new Date(),
+        category: matchedCategory,
       });
       messages.push({
         sender: "Bot",
@@ -126,6 +142,7 @@ app.post("/chat", (req, res) => {
           minute: "2-digit",
         }),
         timestamp: new Date(),
+        category: matchedCategory,
       });
     }
   }
