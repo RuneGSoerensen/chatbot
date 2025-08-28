@@ -71,6 +71,50 @@ function sanitizeInput(input) {
     .trim(); // Fjerner whitespace i start og slut
 }
 
+app.post("/add-response", (req, res) => {
+  const { keyword, answer } = req.body;
+
+  if (!keyword || !answer) {
+    console.log("Fejl: Keyword eller answer mangler.");
+    return res.redirect("/?error=missing_fields");
+  }
+  if (keyword.trim().length === 0 || answer.trim().length === 0) {
+    console.log("Fejl: Tomme felter");
+    return res.redirect("/?error=empty_fields");
+  }
+
+  const cleanKeyword = keyword.trim().toLowerCase();
+  const cleanAnswer = answer.trim();
+
+  const existingResponse = responses.find((resp) =>
+    resp.keywords.some((kw) => kw === cleanKeyword)
+  );
+
+  if (existingResponse) {
+    // Tilføj til eksisterende svar
+    existingResponse.answers.push(cleanAnswer);
+    console.log(`Tilføjet nyt svar til eksisterende keyword: ${cleanKeyword}`);
+  } else {
+    // Opret nyt response-objekt
+    responses.push({
+      keywords: [cleanKeyword],
+      answers: [cleanAnswer],
+    });
+    console.log(`Oprettet nyt keyword: ${cleanKeyword}`);
+  }
+
+  if (!global.userLearnedResponses) {
+    global.userLearnedResponses = [];
+  }
+  global.userLearnedResponses.push({
+    keywords: [cleanKeyword],
+    answers: [cleanAnswer],
+    timestamp: new Date(),
+  });
+
+  res.redirect("/?success=response_added");
+});
+
 app.post("/chat", (req, res) => {
   let userMessage = req.body.message;
 
