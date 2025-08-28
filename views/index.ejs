@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="da">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chatbot - EJS</title>
-    <link rel="stylesheet" type="text/css" href="/style.css">
+    <link rel="stylesheet" type="text/css" href="/style.css" />
   </head>
   <body class="dark-bg">
     <main class="center-container">
@@ -12,7 +12,8 @@
         <section class="chat-messages" aria-live="polite">
           <% messages.forEach(msg => { %>
           <article class="message <%= msg.sender.toLowerCase() %>">
-            <strong><%= msg.sender === 'User' ? 'Du' : 'Bot' %>:</strong> <%= msg.text %>
+            <strong><%= msg.sender === 'User' ? 'Du' : 'Bot' %>:</strong> <%=
+            msg.text %>
           </article>
           <% }) %>
         </section>
@@ -20,15 +21,46 @@
         <% if (typeof error !== 'undefined' && error) { %>
         <div
           class="error-message"
-          style="color: red; background: #ffe6e6; padding: 10px; margin: 10px 0; border-radius: 5px;">
+          style="
+            color: red;
+            background: #ffe6e6;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+          "
+        >
           <strong>Fejl:</strong> <%= error %>
         </div>
         <% } %>
         <form method="POST" action="/chat" class="chat-form">
-          <input type="text" name="message" class="chat-input" placeholder="Spørg om hvad som helst" autocomplete="off" />
+          <input
+            type="text"
+            name="message"
+            class="chat-input"
+            placeholder="Spørg om hvad som helst"
+            autocomplete="off"
+          />
           <button type="submit" class="send-btn">➤</button>
         </form>
-        
+      </section>
+
+      <section class="teach-bot">
+        <h3>Lær botten noget nyt</h3>
+        <form method="POST" action="/add-response">
+          <input
+            type="text"
+            name="keyword"
+            placeholder="Nøgleord (fx 'kage')"
+            required
+          />
+          <input
+            type="text"
+            name="answer"
+            placeholder="Svar (fx 'Jeg elsker chokoladekage!')"
+            required
+          />
+          <button type="submit">Tilføj svar</button>
+        </form>
       </section>
 
       <header>
