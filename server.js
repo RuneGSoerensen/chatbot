@@ -55,17 +55,6 @@ function sanitizeInput(input) {
     .trim(); // Fjerner whitespace i start og slut
 }
 
-// Alternativ mere grundig version:
-function sanitizeInputAdvanced(input) {
-  if (typeof input !== "string") return "";
-
-  return input
-    .replace(/[<>'"]/g, "") // Fjerner potentielt farlige tegn
-    .replace(/script/gi, "") // Fjerner "script" ord
-    .slice(0, 500) // Begræns længde til 500 tegn
-    .trim();
-}
-
 app.post("/chat", (req, res) => {
   let userMessage = req.body.message;
 
