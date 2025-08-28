@@ -5,28 +5,26 @@ const app = express(); // Create an instance of express
 const responses = [
   {
     keywords: ["hej", "hello", "hi"],
-    answers: ["Hej med dig!", "Hello there!", "Hej! Hvordan går det?"]
+    answers: ["Hej med dig!", "Hello there!", "Hej! Hvordan går det?"],
   },
   {
     keywords: ["hvordan går det", "hvordan har du det"],
-    answers: ["Jeg har det fint, tak!", "Det går godt med mig!"]
+    answers: ["Jeg har det fint, tak!", "Det går godt med mig!"],
   },
   {
     keywords: ["farvel", "bye", "ses"],
-    answers: ["Farvel!", "Vi ses!", "Tak for snakken!"]
+    answers: ["Farvel!", "Vi ses!", "Tak for snakken!"],
   },
   {
     keywords: ["hjælp", "help"],
     answers: [
       "Jeg kan hjælpe dig med at chatte!",
-      "Spørg mig om hvad som helst!"
-    ]
-  }
+      "Spørg mig om hvad som helst!",
+    ],
+  },
 ];
 
 const messages = []; // In-memory array to store messages
-
-
 
 app.set("view engine", "ejs"); // Set EJS as the templating engine
 app.use(express.static("public"));
@@ -45,7 +43,6 @@ app.use(express.urlencoded({ extended: true })); // For parsing application/x-ww
 //   }
 //   res.render("index", { name, age, error, names });
 // });
-
 
 // Tilføj denne funktion øverst i din fil
 function sanitizeInput(input) {
@@ -69,7 +66,6 @@ function sanitizeInputAdvanced(input) {
     .trim();
 }
 
-
 app.post("/chat", (req, res) => {
   let userMessage = req.body.message;
 
@@ -80,7 +76,6 @@ app.post("/chat", (req, res) => {
   let error = "";
 
   // Validér input
-  console.log("userMessage:", userMessage, "length:", userMessage.length);
   if (!userMessage || userMessage.trim() === "") {
     error = "Du skal skrive en besked!";
     botReply = "Skriv en besked for at chatte!";
@@ -122,7 +117,6 @@ app.post("/chat", (req, res) => {
 
   res.render("index", { messages, botReply, error });
 });
-
 
 app.get("/", (req, res) => {
   res.render("index", { messages, botReply: "" });
