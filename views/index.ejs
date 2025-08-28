@@ -14,6 +14,7 @@
           <article class="message <%= msg.sender.toLowerCase() %>">
             <strong><%= msg.sender === 'User' ? 'Du' : 'Bot' %>:</strong> <%=
             msg.text %>
+            <span class="timestamp"><%= msg.time %></span>
           </article>
           <% }) %>
         </section>
