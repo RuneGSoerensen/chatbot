@@ -6,6 +6,7 @@ const app = express(); // Create an instance of express
 
 const messages = []; // In-memory array to store messages
 
+
 app.set("view engine", "ejs"); // Set EJS as the templating engine
 app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true })); // For parsing application/x-www-form-urlencoded
@@ -122,6 +123,8 @@ app.post("/chat", (req, res) => {
       botReply = `Du skrev: "${userMessage}". Prøv at skrive "hej" eller "hjælp"!`;
     }
 
+    
+
     // Gem beskederne kun hvis der ikke er fejl
     if (!error) {
       messages.push({
@@ -144,13 +147,19 @@ app.post("/chat", (req, res) => {
         timestamp: new Date(),
         category: matchedCategory,
       });
-    }
+    } 
   }
-  res.render("index", { messages, botReply, error });
+  const totalMessages = messages.length;
+  const userCount = messages.filter(msg => msg.sender === "Bruger").length;
+  const botCount = messages.filter(msg => msg.sender === "Bot").length;
+  while (messages.length > 6) {
+    messages.shift(); // Fjern det ældste besked
+  }
+  res.render("index", { messages, botReply, error, totalMessages, userCount, botCount });
 });
 
 app.get("/", (req, res) => {
-  res.render("index", { messages, botReply: "" });
+  res.render("index", { messages, botReply: "", totalMessages: 0, userCount: 0, botCount: 0 });
 });
 // Listen on port 3000
 app.listen(3000, () => console.log("Server running at http://localhost:3000"));

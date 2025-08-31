@@ -29,8 +29,7 @@ const responses = [
     category: "Hjælp",
     keywords: ["hjælp", "help"],
     answers: [
-      "Jeg kan hjælpe dig med at chatte!",
-      "Spørg mig om hvad som helst!",
+      "Hilsen, Status, Farvel, Rejser, Dyr, Teknologi, Hjælp er kategorier som du kan spørge om."
     ],
   },
   {
