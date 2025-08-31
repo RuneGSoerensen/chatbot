@@ -158,6 +158,11 @@ app.post("/chat", (req, res) => {
   res.render("index", { messages, botReply, error, totalMessages, userCount, botCount });
 });
 
+app.post("/clear", (req, res) => {
+  messages.length = 0;
+  res.redirect("/");
+});
+
 app.get("/", (req, res) => {
   res.render("index", { messages, botReply: "", totalMessages: 0, userCount: 0, botCount: 0 });
 });
