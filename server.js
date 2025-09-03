@@ -2,8 +2,6 @@ import express, { text } from "express"; // Import express frameworkconst app = 
 import responses from "./responses.js"; // Import the responses array
 const app = express(); // Create an instance of express
 
-// Tilføj dette øverst i din server.js
-
 const messages = []; // In-memory array to store messages
 
 app.set("view engine", "ejs"); // Set EJS as the templating engine
